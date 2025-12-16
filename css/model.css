@@ -1,0 +1,1273 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap");
+
+/* --- General Styling --- */
+body {
+  font-family: "Roboto", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f8f8;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #e84393;
+  /* A pink accent color */
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  /* Match the horizontal padding of the header */
+  padding-left: 30px;
+  padding-right: 30px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.main-content {
+  flex-grow: 1;
+}
+
+/* ================================
+   PRODUCT DETAIL PAGE
+   ================================ */
+.detail {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  background-color: #fff;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.detail__main {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.detail__image-column {
+  padding-right: 30px;
+  flex: 0 0 41.666667%;
+  /* Corresponds to col-md-5 */
+  max-width: 41.666667%;
+}
+
+.detail__info-column {
+  flex: 0 0 58.333333%;
+  /* Corresponds to col-md-7 */
+  max-width: 58.333333%;
+}
+
+.detail__image {
+  width: 100%;
+  height: auto;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+
+.detail__name {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.detail__divider {
+  border: 0;
+  border-top: 1px solid #eee;
+  margin: 20px 0;
+}
+
+.detail__price-section p {
+  margin: 5px 0;
+  font-size: 22px;
+}
+
+.detail__price--old {
+  color: #999;
+  font-size: 18px !important;
+}
+
+.detail__price--current {
+  color: #e84393;
+  font-weight: 700;
+}
+
+.detail__button {
+  background-color: #ffc107;
+  /* Corresponds to btn-warning */
+  border-color: #ffc107;
+  color: #212529;
+  border: 1px solid transparent;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.detail__button:hover {
+  background-color: #e0a800;
+  border-color: #d39e00;
+}
+
+.detail__policies {
+  margin-top: 30px;
+  color: #555;
+  line-height: 1.8;
+}
+
+.detail__policies i {
+  color: #28a745;
+  /* Green checkmark */
+  margin-right: 10px;
+}
+
+/* Responsive for detail page */
+@media (max-width: 768px) {
+  .detail__image-column,
+  .detail__info-column {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .detail__image-column {
+    padding-right: 0;
+    margin-bottom: 30px;
+  }
+}
+
+/* --- Header Top Banner --- */
+.header__top-banner {
+  background-color: #2c3e50;
+  /* Dark blue */
+  padding: 8px 30px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.header__social-links a {
+  color: #ecf0f1;
+  /* Light gray */
+  margin: 0 8px;
+  font-size: 16px;
+}
+
+.header__social-links a:hover {
+  color: #fff;
+}
+
+.header__clearfix::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* --- Main Header Content --- */
+.header__main-container {
+  /* Horizontal padding is now handled by the .container class */
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  /* Allow wrapping */
+}
+
+.header__logo img {
+  max-height: 70px;
+  /* Adjust as needed */
+  width: auto;
+}
+
+.header__logo,
+.header__account-section {
+  display: flex;
+  align-items: center;
+}
+
+.header__account-info-row {
+  font-size: 15px;
+}
+
+.header__account-info-row a {
+  margin: 0 5px;
+}
+
+.header__account-info-row i {
+  margin-right: 5px;
+}
+
+.header__clearfix-div {
+  display: none;
+  /* Not needed with flexbox */
+}
+
+/* --- Navigation Bar --- */
+.header__navbar {
+  width: 100%;
+  /* Take full width to wrap to a new line */
+  background-color: #fff;
+  border: none;
+  border-radius: 0;
+  margin: 10px 0 0 0;
+  /* Add margin top */
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.header__navbar-container {
+  padding: 0 15px;
+  padding: 0 15px;
+}
+
+.header__navbar-links,
+.header__navbar-links-right {
+  display: flex;
+  align-items: center;
+}
+
+.header__navbar-links > li > a {
+  padding: 20px 18px;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 14px;
+  display: block;
+}
+
+.header__navbar-links > li > a:hover {
+  background-color: #f9f9f9;
+}
+
+/* --- Dropdown --- */
+.header__navbar-dropdown {
+  position: relative;
+}
+
+.header__navbar-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  display: none;
+  /* Hidden by default */
+  z-index: 1000;
+}
+
+.header__navbar-dropdown:hover .header__navbar-dropdown-menu {
+  display: block;
+  /* Show on hover */
+}
+
+.header__navbar-dropdown-menu li a {
+  padding: 12px 20px;
+  display: block;
+  font-size: 14px;
+}
+
+.header__navbar-dropdown-menu li a i {
+  margin-right: 8px;
+}
+
+.header__navbar-dropdown-divider {
+  height: 1px;
+  background-color: #f0f0f0;
+  margin: 5px 0;
+}
+
+/* --- Right Nav Section (Search & Cart) --- */
+.header__navbar-collapsible-menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  /* Changed from center to baseline */
+  width: 100%;
+}
+
+.header__navbar-links-right {
+  display: flex;
+  align-items: center;
+}
+
+.header__navbar-links-right form {
+  display: flex;
+  align-items: center;
+}
+
+.header__search-group {
+  display: flex;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-right: 15px;
+}
+
+.header__search-input {
+  border: none;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.header__search-button {
+  background: #e84393;
+  border: none;
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.header__search-button:hover {
+  background: #d6307f;
+}
+
+.header__cart-button {
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 8px 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.header__cart-button .fa-shopping-cart {
+  color: #e84393;
+}
+
+/* --- Mobile Navigation --- */
+.header__navbar-mobile-toggle {
+  display: none;
+  /* Hidden on desktop */
+}
+
+@media (max-width: 992px) {
+  .header__logo {
+    width: 100%;
+    justify-content: center;
+    float: none;
+  }
+
+  .header__account-section {
+    width: 100%;
+    justify-content: center;
+    float: none;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .header__navbar-mobile-toggle {
+    display: block;
+    /* Show on mobile */
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+
+  .header__navbar-toggle-icon-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #333;
+    margin: 4px 0;
+  }
+
+  .header__navbar-collapsible-menu {
+    display: none;
+    /* Hide menu by default on mobile */
+    flex-direction: column;
+    width: 100%;
+    background-color: #fff;
+    border-top: 1px solid #f0f0f0;
+  }
+
+  /* This would require JS to toggle the display, but for now we make it visible for styling */
+  /* When toggle is clicked, a class 'is-open' should be added to header__navbar-collapsible-menu */
+  .header__navbar-collapsible-menu.is-open {
+    display: flex;
+  }
+
+  .header__navbar-links,
+  .header__navbar-links-right {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .header__navbar-links > li {
+    width: 100%;
+  }
+
+  .header__navbar-links > li > a {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .header__navbar-dropdown-menu {
+    position: static;
+    border: none;
+    box-shadow: none;
+    width: 100%;
+    padding-left: 20px;
+  }
+
+  .header__navbar-links-right {
+    padding: 15px;
+  }
+
+  .header__search-group {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .header__search-input {
+    width: 100%;
+  }
+
+  .header__cart-total {
+    width: 100%;
+  }
+
+  .header__cart-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ================================
+   REGISTER/LOGIN PAGE
+   ================================ */
+.register-page,
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 0;
+}
+
+.register-form,
+.login-form {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+}
+
+.register-form__title,
+.login-form__title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.register-form__group,
+.login-form__group {
+  margin-bottom: 20px;
+}
+
+.register-form__input-wrapper,
+.login-form__input-wrapper {
+  position: relative;
+}
+
+.register-form__icon,
+.login-form__icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+}
+
+.register-form__input,
+.login-form__input {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  /* Make space for icon */
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 15px;
+  transition: border-color 0.3s ease;
+}
+
+.register-form__input:focus,
+.login-form__input:focus {
+  outline: none;
+  border-color: #e84393;
+}
+
+.register-form__row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.register-form__group--half {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.register-form__button,
+.login-form__button {
+  width: 100%;
+  padding: 15px;
+  background-color: #e84393;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.register-form__button:hover,
+.login-form__button:hover {
+  background-color: #d6307f;
+}
+
+.register-form__footer,
+.login-form__footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.register-form__footer a,
+.login-form__footer a {
+  color: #e84393;
+  font-weight: 600;
+}
+
+/* ================================
+   CART PAGE
+   ================================ */
+.cart {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  background-color: #fff;
+  padding: 30px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.cart__title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 25px;
+  text-align: center;
+  border-bottom: 2px solid #e84393;
+  padding-bottom: 15px;
+}
+
+.cart__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.cart__table th,
+.cart__table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cart__table th {
+  background-color: #f9f9f9;
+  font-weight: 600;
+}
+
+.cart__product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.cart__quantity-input {
+  width: 60px;
+  text-align: center;
+  padding: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.cart__remove-link {
+  color: #e74c3c;
+  font-size: 18px;
+}
+
+.cart__remove-link:hover {
+  color: #c0392b;
+}
+
+.cart__summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.cart__total {
+  font-size: 20px;
+  font-weight: bold;
+  color: #e84393;
+}
+
+.cart__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.cart__button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  transition: background-color 0.3s ease;
+}
+
+.cart__button--continue {
+  background-color: #bdc3c7;
+  color: #fff;
+}
+
+/* --- CONTACT PAGE --- */
+.contact__container {
+  background-color: #fff;
+  padding: 40px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.contact__title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.contact__subtitle {
+  text-align: center;
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.contact__form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.contact__group {
+  margin-bottom: 20px;
+}
+
+.contact__label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.contact__required {
+  color: #e74c3c;
+}
+
+.contact__input,
+.contact__textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 15px;
+  font-family: "Roboto", sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.contact__input:focus,
+.contact__textarea:focus {
+  outline: none;
+  border-color: #e84393;
+}
+
+.contact__textarea {
+  resize: vertical;
+}
+
+.contact__button-wrapper {
+  text-align: center;
+}
+
+.contact__button {
+  background-color: #e84393;
+  color: #fff;
+  border: none;
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.contact__button:hover {
+  background-color: #d6307f;
+}
+
+.contact__map {
+  margin-top: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+@media (max-width: 768px) {
+  .contact__form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cart__button--update {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.cart__button--checkout {
+  background-color: #2ecc71;
+  color: #fff;
+}
+
+.cart__empty {
+  text-align: center;
+  padding: 50px 0;
+}
+
+.cart__empty p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* ================================
+   BANNER SECTION
+   ================================ */
+.banner-slider {
+  width: 100%;
+  height: 400px;
+  /* Bạn có thể điều chỉnh chiều cao này */
+  margin-top: 20px;
+  /* Khoảng cách với header */
+}
+
+.banner-slider .swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.banner-slider__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Đảm bảo ảnh lấp đầy slide mà không bị méo */
+}
+
+.banner-slider .swiper-pagination-bullet-active {
+  background-color: #e84393;
+  /* Màu hồng cho nút pagination đang hoạt động */
+}
+
+/* ================================
+   PRODUCT LISTING SECTION
+   ================================ */
+.index {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.index__category {
+  margin-bottom: 40px;
+}
+
+.index__header {
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e84393;
+  padding-bottom: 10px;
+}
+
+.index__title {
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  color: #333;
+}
+
+.index__grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+  /* Compensate for item padding */
+}
+
+.index__item {
+  padding: 0 15px;
+  margin-bottom: 30px;
+  width: 100%;
+  /* Default for mobile */
+}
+
+.index__card {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #fff;
+  text-align: center;
+  padding: 15px;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.index__card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+}
+
+.index__image-wrapper {
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.index__image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.index__card:hover .index__image {
+  transform: scale(1.05);
+}
+
+.index__name {
+  font-weight: 500;
+  margin-bottom: 10px;
+  height: 40px;
+  /* Set a fixed height to align names */
+  overflow: hidden;
+}
+
+.index__price {
+  color: #e84393;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.index__actions a {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.index__button {
+  width: 100%;
+  background-color: #333;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.index__button:hover {
+  background-color: #e84393;
+}
+
+/* --- Responsive Grid for Products --- */
+
+/* 2 columns on tablets */
+@media (min-width: 768px) {
+  .index__item {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+/* 4 columns on desktops */
+@media (min-width: 992px) {
+  .index__item {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+}
+
+/* ================================
+   PARTNER SECTION
+   ================================ */
+.partner {
+  padding: 30px 0;
+  background-color: #fff;
+  margin-top: 30px;
+  border-top: 1px solid #eee;
+}
+
+.partner__header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.partner__title {
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  color: #333;
+  display: inline-block;
+  position: relative;
+}
+
+.partner__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.partner__item {
+  padding: 0 20px;
+  margin-bottom: 20px;
+}
+
+.partner__image {
+  max-height: 80px;
+  max-width: 150px;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.partner__image:hover {
+  opacity: 1;
+}
+
+.partner__image:hover {
+  opacity: 1;
+}
+
+/* ================================
+   FOOTER SECTION
+   ================================ */
+.footer {
+  background-color: #2c3e50;
+  /* Dark blue, same as top banner */
+  color: #ecf0f1;
+  /* Light gray text */
+  padding-top: 40px;
+}
+
+.footer__grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -15px;
+}
+
+.footer__column {
+  padding: 0 15px;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.footer__title {
+  color: #fbdd12;
+  /* Yellow */
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.footer__text {
+  line-height: 1.8;
+  margin: 0 0 15px 0;
+}
+
+.footer__highlight {
+  font-weight: bold;
+  color: #fbdd12;
+  /* Yellow */
+}
+
+.footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  line-height: 2;
+}
+
+.footer__link {
+  color: #ecf0f1;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer__link:hover {
+  color: #fff;
+}
+
+.footer__copyright {
+  background-color: #233140;
+  /* Slightly darker blue */
+  padding: 20px 0;
+  margin-top: 10px;
+}
+
+.footer__copyright-text {
+  text-align: center;
+  margin: 0;
+  font-size: 14px;
+  color: #bdc3c7;
+  /* Lighter gray */
+}
+
+/* --- Responsive for Footer --- */
+
+/* 2 columns on tablets */
+@media (min-width: 768px) {
+  .footer__column {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+
+/* 4 columns on desktops */
+@media (min-width: 992px) {
+  .footer__column {
+    flex: 0 0 25%;
+    max-width: 25%;
+  }
+}
+
+/* ================================
+   CHECKOUT PAGE
+   ================================ */
+.checkout-form {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.checkout-form__title {
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.checkout-form__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.checkout-form__customer-info {
+  flex: 2;
+  min-width: 300px;
+}
+
+.checkout-form__order-summary {
+  flex: 1;
+  background-color: #f9f9f9;
+  padding: 30px;
+  /* Khôi phục padding ở đây */
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  min-width: 300px;
+}
+
+.checkout-form__section-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  /* padding: 20px 30px; */
+  /* Xóa padding ở đây */
+  padding-bottom: 10px;
+}
+
+.checkout-form__group {
+  margin-bottom: 20px;
+}
+
+.checkout-form__label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.checkout-form__input,
+.checkout-form__textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.checkout-form__textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.checkout-form__order-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  /* padding: 0 30px; */
+  /* Xóa padding ở đây */
+}
+
+.checkout-form__order-table td,
+.checkout-form__order-table th {
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.checkout-form__quantity {
+  font-weight: bold;
+}
+
+.checkout-form__subtotal,
+.checkout-form__total-price {
+  text-align: right;
+  font-weight: 600;
+}
+
+.checkout-form__total-row th,
+.checkout-form__total-row td {
+  font-size: 18px;
+  color: #e84393;
+  border-top: 2px solid #ddd;
+  border-bottom: none;
+}
+
+.checkout-form__payment-methods {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.checkout-form__submit-button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  background-color: #2ecc71;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.checkout-form__submit-button:hover {
+  background-color: #27ae60;
+}
+
+/* --- Promo Code Section --- */
+.checkout-form__promo-form {
+  margin-top: 20px;
+}
+
+.checkout-form__promo-input {
+  width: 100%;
+  /* Đảm bảo nó chiếm không gian */
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 15px;
+  margin-bottom: 10px;
+  /* Tạo khoảng cách với nút bên dưới */
+}
+
+.checkout-form__promo-button {
+  width: 100%;
+  /* Làm cho nút có chiều rộng đầy đủ */
+  padding: 10px 20px;
+  border: none;
+  background-color: #3498db;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.checkout-form__promo-error {
+  color: #e74c3c;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.checkout-form__discount-row th,
+.checkout-form__discount-row td {
+  color: #27ae60;
+  /* Màu xanh lá cho đẹp */
+}
+
+.checkout-form__discount-amount {
+  text-align: right;
+}
